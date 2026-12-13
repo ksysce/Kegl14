@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Поиск научных статей по теме: Кегль 14</title>
+<meta name="description" content="Найдите статьи по ключевым словам и добавьте их в список литературы по ГОСТу.">
+<meta property="og:title" content="Поиск научных статей по теме: Кегль 14">
+<meta property="og:description" content="Найдите статьи по ключевым словам и добавьте их в список литературы по ГОСТу.">
+<meta name="theme-color" content="#2638d6">
+<meta name="apple-mobile-web-app-title" content="Кегль 14">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i>14</i>Кегль 14</a>
+<nav class="nav" aria-label="Разделы"><a href="title.html">Титульник</a><a href="sources.html">Источники</a><a href="search.html" aria-current="page">Поиск</a></nav>
+</div></header>
+<main>
+<div class="wrap narrow"><div class="pagehead" style="padding-left:0"><h1>Поиск статей</h1><p>Введите 2–5 ключевых слов по теме. Поиск идет по открытым базам научных публикаций Crossref и OpenAlex.</p></div>
+<section class="panel">
+<form id="find" role="search">
+<div class="grid">
+<label class="f"><span>Ключевые слова</span><input id="q" type="search" placeholder="инфляция денежно-кредитная политика" enterkeyhint="search"></label>
+<label class="f h"><span>Не старше года</span><select id="from"></select></label>
+<label class="check" style="grid-column:span 3;align-self:end;min-height:46px"><input type="checkbox" id="ru" checked>На русском</label>
+</div>
+<div class="actions" style="margin-top:12px"><button class="btn" id="go">Найти</button><button type="button" class="btn sec" id="fromTitle" hidden>Взять тему из титульника</button></div>
+</form>
+<p class="status" id="status" role="status"></p>
+</section>
+<div id="results"></div>
+<section class="panel" id="elsewhere"><h2>Искать еще</h2><p class="hint" style="margin:0 0 12px">Откроется тот же запрос на другом сайте. Понравившуюся статью вставьте ссылкой на странице «Источники».</p>
+<div class="actions"><a class="btn sec" id="leninka" target="_blank" rel="noopener" href="https://cyberleninka.ru/">КиберЛенинка</a><a class="btn sec" id="scholar" target="_blank" rel="noopener" href="https://scholar.google.com/">Google Академия</a></div></section>
+</div>
+</main>
+<footer><div class="wrap">Неофициальный студенческий инструмент, не связан с администрацией РТУ МИРЭА. Перед сдачей сверяйтесь с методичкой своей кафедры.</div></footer>
+<script src="common.js"></script><script src="search.js"></script>
+</body>
+</html>

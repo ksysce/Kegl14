@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Титульный лист онлайн: Кегль 14</title>
+<meta name="description" content="Соберите титульный лист курсовой, отчета или реферата и скачайте в Word.">
+<meta property="og:title" content="Титульный лист онлайн: Кегль 14">
+<meta property="og:description" content="Соберите титульный лист курсовой, отчета или реферата и скачайте в Word.">
+<meta name="theme-color" content="#2638d6">
+<meta name="apple-mobile-web-app-title" content="Кегль 14">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i>14</i>Кегль 14</a>
+<nav class="nav" aria-label="Разделы"><a href="title.html" aria-current="page">Титульник</a><a href="sources.html">Источники</a><a href="search.html">Поиск</a></nav>
+</div></header>
+<main>
+<div class="wrap pagehead"><h1>Титульный лист</h1><p>Лист меняется, пока вы печатаете. Введенные данные остаются только на вашем устройстве.</p></div>
+<div class="wrap builder">
+<form id="form" autocomplete="on">
+<section class="panel"><h2>Работа</h2><div class="grid">
+<label class="f "><span>Тип работы</span><select name="kind"><option value="course">Курсовая работа</option><option value="project">Курсовой проект</option><option value="practical">Практическая работа</option><option value="lab">Лабораторная работа</option><option value="report">Реферат</option><option value="talk">Доклад</option><option value="essay">Эссе</option><option value="control">Контрольная работа</option><option value="study">Учебная практика</option><option value="work">Производственная практика</option><option value="custom">Другое (впишу сам)</option></select></label>
+<label class="f" data-only="custom" hidden><span>Название типа</span><input name="custom" placeholder="Расчетно-графическая работа"></label>
+<label class="f "><span>Дисциплина</span><input name="subject" type="text" placeholder="Экономическая теория"></label>
+<label class="f"><span>Тема</span><textarea name="topic" rows="2" placeholder="Инфляция и способы ее регулирования"></textarea></label>
+<label class="f h"><span>Номер работы</span><input name="number" type="text" inputmode="numeric" placeholder="2"></label>
+<label class="f h"><span>Вариант</span><input name="variant" type="text" inputmode="numeric" placeholder="18"></label>
+</div></section>
+<section class="panel"><h2>Студент</h2><div class="grid">
+<label class="f"><span>ФИО (если авторов несколько, каждого с новой строки)</span><textarea name="student" rows="1" placeholder="Иванов Иван Иванович"></textarea></label>
+<label class="f t"><span>Группа</span><input name="group" type="text" placeholder="УЭБО-08-25"></label>
+<label class="f t"><span>Курс</span><input name="course" type="text" inputmode="numeric" placeholder="2"></label>
+<label class="f t"><span>Подпись</span><select name="verb"><option value="Выполнил">Выполнил</option><option value="Выполнила">Выполнила</option><option value="Выполнили">Выполнили</option></select></label>
+</div></section>
+<section class="panel"><h2>Преподаватель</h2><div class="grid">
+<label class="f "><span>ФИО</span><input name="teacher" type="text" placeholder="Петров Петр Петрович"></label>
+<label class="f h"><span>Должность</span><input name="position" type="text" placeholder="доцент" list="positions"></label>
+<label class="f h"><span>Степень</span><input name="degree" type="text" placeholder="к.э.н."></label>
+<label class="f "><span>Подпись</span><select name="role"><option value="auto">Подобрать по типу работы</option><option value="Принял">Принял</option><option value="Проверил">Проверил</option><option value="Руководитель">Руководитель</option></select></label>
+</div></section>
+<section class="panel"><h2>Институт и дата</h2><div class="grid">
+<label class="f "><span>Институт</span><input name="institute" type="text" list="institutes" placeholder="Институт технологий управления"></label>
+<label class="f "><span>Кафедра</span><input name="department" type="text" placeholder="экономики"></label>
+<label class="f h"><span>Дата сдачи</span><input name="date" type="date" ></label>
+<label class="f h"><span>Город</span><input name="city" type="text" placeholder="Москва"></label>
+<label class="check"><input type="checkbox" name="showDate">Напечатать дату сдачи на листе</label>
+<label class="check"><input type="checkbox" name="grade">Добавить строки для оценки</label>
+</div></section>
+<details class="panel"><summary>Настройки листа и другой вуз</summary><div class="grid">
+<label class="f"><span>Шапка (каждая строка отдельно, две последние выделяются жирным)</span><textarea name="header" rows="6"></textarea></label>
+<label class="f"><span>Эмблема вуза (необязательно, PNG или JPG)</span><input type="file" id="logo" accept="image/png,image/jpeg"></label>
+<div class="f"><button type="button" class="btn sec small" id="nologo" hidden>Убрать эмблему</button></div>
+<label class="f h"><span>Поле слева, мм</span><input name="ml" type="text" inputmode="numeric"></label>
+<label class="f h"><span>Поле справа, мм</span><input name="mr" type="text" inputmode="numeric"></label>
+<label class="f h"><span>Поле сверху, мм</span><input name="mt" type="text" inputmode="numeric"></label>
+<label class="f h"><span>Поле снизу, мм</span><input name="mb" type="text" inputmode="numeric"></label>
+</div></details>
+<div class="actions" style="margin-top:16px"><button type="button" class="btn sec small del" id="clear">Очистить все поля</button></div>
+<datalist id="institutes"><option>Институт технологий управления</option><option>Институт информационных технологий</option><option>Институт искусственного интеллекта</option><option>Институт кибербезопасности и цифровых технологий</option><option>Институт перспективных технологий и индустриального программирования</option><option>Институт радиоэлектроники и информатики</option><option>Институт тонких химических технологий им. М.В. Ломоносова</option></datalist>
+<datalist id="positions"><option>ассистент</option><option>преподаватель</option><option>старший преподаватель</option><option>доцент</option><option>профессор</option></datalist>
+</form>
+<section class="preview" id="preview" aria-label="Предпросмотр листа">
+<div class="sheetbox" id="box"><div class="a4" id="a4"></div></div>
+<p class="warn" id="over" hidden>Текст не помещается на один лист. Сократите тему или шапку.</p>
+<div class="actions"><button type="button" class="btn" id="docx">Скачать Word</button><button type="button" class="btn sec" id="print">Печать / PDF</button></div>
+<p class="hint">Для сдачи берите Word: поля и шрифт в нем точные. PDF через печать лучше получается с компьютера.</p>
+</section>
+</div>
+<a class="btn jump" href="#preview" id="jump">Посмотреть лист</a>
+</main>
+<footer><div class="wrap">Неофициальный студенческий инструмент, не связан с администрацией РТУ МИРЭА. Перед сдачей сверяйтесь с методичкой своей кафедры.</div></footer>
+<script src="common.js"></script><script src="title.js"></script>
+</body>
+</html>

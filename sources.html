@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Список литературы по ГОСТу: Кегль 14</title>
+<meta name="description" content="Вставьте ссылку или DOI и получите оформленный источник по ГОСТ Р 7.0.100-2018.">
+<meta property="og:title" content="Список литературы по ГОСТу: Кегль 14">
+<meta property="og:description" content="Вставьте ссылку или DOI и получите оформленный источник по ГОСТ Р 7.0.100-2018.">
+<meta name="theme-color" content="#2638d6">
+<meta name="apple-mobile-web-app-title" content="Кегль 14">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><i>14</i>Кегль 14</a>
+<nav class="nav" aria-label="Разделы"><a href="title.html">Титульник</a><a href="sources.html" aria-current="page">Источники</a><a href="search.html">Поиск</a></nav>
+</div></header>
+<main>
+<div class="wrap narrow"><div class="pagehead" style="padding-left:0"><h1>Список источников</h1><p>Оформление по ГОСТ Р 7.0.100-2018. Вставьте ссылку на статью или ее DOI.</p></div>
+<section class="panel">
+<form id="add">
+<label class="f"><span>Ссылка или DOI (можно несколько, каждый с новой строки)</span><textarea id="links" rows="3" placeholder="https://doi.org/10.…&#10;https://cyberleninka.ru/article/n/…" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></label>
+<div class="actions" style="margin-top:12px"><button class="btn" id="go">Оформить</button><button type="button" class="btn sec" id="manual">Заполнить вручную</button></div>
+</form>
+<p class="status" id="status" role="status"></p>
+<p class="hint">Надежнее всего работает DOI. Обычные ссылки читаются через сторонний сервис Microlink с дневным лимитом, и не каждый сайт отдает данные. Проверьте поля перед сдачей.</p>
+</section>
+<div class="bar"><h2 id="count">Ваш список</h2><label class="check"><input type="checkbox" id="sort" checked>По алфавиту</label></div>
+<div id="list"></div>
+<div class="empty" id="empty">Здесь появятся оформленные записи. Начните со ссылки выше или <a href="search.html">найдите статьи по теме</a>.</div>
+<div class="actions" id="bulk" style="margin-top:18px" hidden><button class="btn" id="copyAll">Скопировать весь список</button><button class="btn sec" id="wordList">Скачать Word</button><button class="btn sec small del" id="wipe">Удалить все</button></div>
+</div>
+</main>
+<footer><div class="wrap">Неофициальный студенческий инструмент, не связан с администрацией РТУ МИРЭА. Перед сдачей сверяйтесь с методичкой своей кафедры.</div></footer>
+<script src="common.js"></script><script src="sources.js"></script>
+</body>
+</html>
