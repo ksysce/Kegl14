@@ -30,7 +30,7 @@ const today = () => new Date().toLocaleDateString('ru-RU');
 /* ---------- Word (.docx) без библиотек ---------- */
 const CRC = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
 function crc32(b) { let c = ~0; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return ~c >>> 0; }
-function zip(files) {
+function zip(files, type = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
   const enc = new TextEncoder(), parts = [], dir = []; let off = 0;
   const head = (size, fields) => { const d = new DataView(new ArrayBuffer(size)); let p = 0; for (const [v, n] of fields) { n === 2 ? d.setUint16(p, v, true) : d.setUint32(p, v, true); p += n; } return new Uint8Array(d.buffer); };
   for (const [name, content] of files) {
@@ -42,7 +42,7 @@ function zip(files) {
   }
   const dsize = dir.reduce((s, x) => s + x.length, 0);
   const end = head(22, [[0x06054b50, 4], [0, 2], [0, 2], [files.length, 2], [files.length, 2], [dsize, 4], [off, 4], [0, 2]]);
-  return new Blob([...parts, ...dir, end], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  return new Blob([...parts, ...dir, end], { type });
 }
 const xml = s => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tw = mm => Math.round(mm * 56.6929);

@@ -1,6 +1,6 @@
 (() => {
   let list = store.get('sources', []);
-  const open = new Set();
+  const open = new Set(), fresh = new Set();
   const save = () => { if (!store.set('sources', list)) toast('Браузер не дает сохранить список. Скопируйте его перед уходом.'); };
   const FIELDS = [
     ['authors', 'Авторы через точку с запятой', 'Иванов И. И.; Петров П. П.'], ['title', 'Название'],
@@ -18,7 +18,7 @@
   const numbered = () => sorted().map((r, i) => `${i + 1}. ${formatGost(r)}`);
 
   function card(r, i) {
-    const c = el('article', { className: 'rec', id: 'r' + r.id });
+    const c = el('article', { className: fresh.delete(r.id) ? 'rec pop' : 'rec', id: 'r' + r.id });
     const num = el('span', { className: 'num' }), text = el('span'), miss = el('p', { className: 'miss' });
     const refresh = () => {
       text.textContent = formatGost(r); num.textContent = i + 1 + '.';
@@ -133,7 +133,7 @@
       if (!r) { failed.push(line); continue; }
       if (list.some(x => sameSource(x, r))) { notes.push('этот источник уже в списке'); continue; }
       if (!r.title || missing(r).length) open.add(r.id);
-      list.push(r); added++; save(); render();
+      fresh.add(r.id); list.push(r); added++; save(); render();
     }
     $('go').disabled = false;
     $('links').value = failed.join('\n');
@@ -142,7 +142,7 @@
   });
   $('manual').addEventListener('click', () => {
     const r = newRecord();
-    list.push(r); open.add(r.id); save(); render();
+    list.push(r); open.add(r.id); fresh.add(r.id); save(); render();
     $('r' + r.id).scrollIntoView({ behavior: 'smooth' });
   });
   $('sort').checked = store.get('sort', true);

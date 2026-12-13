@@ -7,16 +7,18 @@
 <meta name="description" content="Соберите титульный лист РТУ МИРЭА, оформите источники по ГОСТу и найдите статьи по теме. Бесплатно и без регистрации.">
 <meta property="og:title" content="Кегль 14: титульник и список литературы по ГОСТу">
 <meta property="og:description" content="Соберите титульный лист РТУ МИРЭА, оформите источники по ГОСТу и найдите статьи по теме. Бесплатно и без регистрации.">
-<meta name="theme-color" content="#2638d6">
+<meta name="theme-color" content="#f3f1ff">
 <meta name="apple-mobile-web-app-title" content="Кегль 14">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<script>(function(){var t;try{t=localStorage.getItem('k14_theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')})()</script>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
-<body>
+<body class="p-home">
+<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="far"></i><i class="near"></i></div>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><i>14</i>Кегль 14</a>
-<nav class="nav" aria-label="Разделы"><a href="title.html">Титульник</a><a href="sources.html">Источники</a><a href="search.html">Поиск</a></nav>
+<button type="button" class="theme" id="theme" aria-label="Сменить тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.500 17.500L5 19"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg></button>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
@@ -50,6 +52,7 @@
 </div>
 </main>
 <footer><div class="wrap">Неофициальный студенческий инструмент, не связан с администрацией РТУ МИРЭА. Перед сдачей сверяйтесь с методичкой своей кафедры.</div></footer>
-<script src="home.js"></script>
+<nav class="dock" aria-label="Разделы"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Главная</span></a><a href="title.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h5"/></svg><span>Титульник</span></a><a href="sources.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Источники</span></a><a href="search.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><span>Поиск</span></a></nav>
+<script src="ui.js?v=2"></script><script src="home.js?v=2"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@
   }
   function show(found) {
     let list = store.get('sources', []);
-    $('results').replaceChildren(...found.map(r => {
+    $('results').replaceChildren(...found.map((r, i) => {
       const has = list.some(x => sameSource(x, r));
       const add = el('button', { type: 'button', className: 'btn small', textContent: has ? 'Уже в списке' : 'Добавить в список', disabled: has });
       add.onclick = () => {
@@ -38,7 +38,7 @@
         toast(`Добавлено. В списке: ${list.length}`);
       };
       const safe = /^https?:\/\//i.test(r.url);
-      return el('article', { className: 'rec res' },
+      return el('article', { className: 'rec res pop', style: `animation-delay:${Math.min(i, 8) * 60}ms` },
         el('h3', { textContent: r.title }),
         el('p', { textContent: [r.authors, r.journal, r.year].filter(Boolean).map(x => x.replace(/\.$/, '')).join('. ') }),
         el('div', { className: 'actions' }, add,
