@@ -310,7 +310,7 @@
     };
     img.onerror = () => find(names.slice(1));
     img.src = names[0];
-  })(['gerb.png', 'gerb.jpg']);
+  })(['gerb.png', 'gerb.PNG', 'gerb.jpg', 'gerb.JPG', 'gerb.jpeg', 'gerb.JPEG']);
   new ResizeObserver(fit).observe(box);
   render();
 })();
