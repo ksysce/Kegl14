@@ -133,6 +133,7 @@
 
   /* ---------- слайд 16:9: одна модель для предпросмотра и PowerPoint ---------- */
   const LOOK = {
+    plain: { bg: ['FFFFFF'], text: '000000', soft: '000000', font: 'Times New Roman', plain: true },
     light: { bg: ['FFFFFF'], text: '17123F', soft: '5C5884', bar: ['5236E8', 'D63AA8'] },
     bright: { bg: ['3B2FD9', 'A533E0', 'F0437E'], text: 'FFFFFF', soft: 'F1E9FF' },
     dark: { bg: ['0F0C2B', '2A1C66'], text: 'FFFFFF', soft: 'BDB6EE', bar: ['8A6CFF', 'FF5F95'] }
@@ -150,6 +151,22 @@
     const left = logo ? 200 : 88;
     const teacher = m.rows[m.rows.length - 1], students = m.rows.slice(0, -1);
     const t = (text, sz, o = {}) => ({ t: text, sz, color: c.text, ...o });
+    if (c.plain) {
+      /* строгий вариант: все по центру, черным по белому, без декора */
+      const mid = (y, h, anchor, lines) => ({ x: 88, y, w: 1104, h, anchor, align: 'center', lines });
+      const top = logo ? 132 : 40;
+      return {
+        c, logo,
+        boxes: [
+          mid(top, 100, 'top', [...uni.map((x, i) => t(x, 20, { b: i > 0 })), t(inst, 18)]),
+          mid(246, 40, 'bottom', [t(what, 22)]),
+          mid(296, 192, 'middle', [t(topic, Math.min(size, 48), { b: true })]),
+          { x: 88, y: 504, w: 540, h: 140, anchor: 'bottom', lines: [t(students[0][0], 20), ...students.map(r => t(r[1], students.length > 3 ? 18 : 22))] },
+          { x: 692, y: 504, w: 500, h: 140, anchor: 'bottom', align: 'right', lines: [t(teacher[0] || 'Преподаватель', 20), t(teacher[1], 22)] },
+          mid(664, 32, 'middle', [t(m.foot, 18)])
+        ]
+      };
+    }
     return {
       c, logo,
       boxes: [
@@ -167,10 +184,13 @@
     const s = slideModel(d), node = $('slide');
     a4.hidden = true; node.hidden = false;
     node.style.background = grad(s.c.bg);
+    node.style.fontFamily = s.c.font ? "'Times New Roman','Liberation Serif',serif" : '';
     node.replaceChildren();
     const rect = (css) => { const n = el('div'); n.style.cssText = css; node.append(n); return n; };
     if (s.c.bar) rect(`left:0;top:0;width:28px;height:720px;background:${grad(s.c.bar, 180)}`);
-    if (s.logo) {
+    if (s.logo && s.c.plain) {
+      const img = el('img', { src: s.logo.url, alt: '' }); img.style.cssText = 'left:595px;top:32px;width:90px;height:90px;filter:grayscale(1)'; node.append(img);
+    } else if (s.logo) {
       rect('left:84px;top:54px;width:100px;height:100px;border-radius:14px;background:#fff');
       const img = el('img', { src: s.logo.url, alt: '' }); img.style.cssText = 'left:90px;top:60px;width:88px;height:88px'; node.append(img);
     }
@@ -197,9 +217,10 @@
     const files = { ...PPTX_BASE };
     let media = null;
     if (s.logo) {
-      const k = Math.min(88 / s.logo.w, 88 / s.logo.h), w = s.logo.w * k, h = s.logo.h * k;
-      tree += shape(84, 54, 100, 100, solid('FFFFFF'), 'roundRect');
-      tree += `<p:pic><p:nvPicPr><p:cNvPr id="${++id}" name="gerb"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rId9"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>${xfrm(90 + (88 - w) / 2, 60 + (88 - h) / 2, w, h)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`;
+      const k = Math.min((s.c.plain ? 90 : 88) / s.logo.w, (s.c.plain ? 90 : 88) / s.logo.h), w = s.logo.w * k, h = s.logo.h * k;
+      const [bx, by, bs] = s.c.plain ? [595, 32, 90] : [90, 60, 88];
+      if (!s.c.plain) tree += shape(84, 54, 100, 100, solid('FFFFFF'), 'roundRect');
+      tree += `<p:pic><p:nvPicPr><p:cNvPr id="${++id}" name="gerb"/><p:cNvPicPr/><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rId9">${s.c.plain ? '<a:grayscl/>' : ''}</a:blip><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr>${xfrm(bx + (bs - w) / 2, by + (bs - h) / 2, w, h)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`;
       media = Uint8Array.from(atob(s.logo.url.split(',')[1]), ch => ch.charCodeAt(0));
       const rels = 'ppt/slides/_rels/slide1.xml.rels';
       files[rels] = files[rels].replace('</Relationships>', '<Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/gerb.png"/></Relationships>');
@@ -207,7 +228,7 @@
     for (const b of s.boxes) {
       const paras = b.lines.map(l => {
         const rpr = `lang="ru-RU" sz="${Math.round(l.sz * 75)}" b="${l.b ? 1 : 0}" dirty="0"`;
-        return `<a:p><a:pPr algn="${{ right: 'r', center: 'ctr' }[b.align] || 'l'}"/><a:r><a:rPr ${rpr}>${solid(l.color)}<a:latin typeface="Arial"/><a:cs typeface="Arial"/></a:rPr><a:t>${xml(plain(l.t))}</a:t></a:r></a:p>`;
+        return `<a:p><a:pPr algn="${{ right: 'r', center: 'ctr' }[b.align] || 'l'}"/><a:r><a:rPr ${rpr}>${solid(l.color)}<a:latin typeface="${s.c.font || 'Arial'}"/><a:cs typeface="${s.c.font || 'Arial'}"/></a:rPr><a:t>${xml(plain(l.t))}</a:t></a:r></a:p>`;
       }).join('');
       tree += `<p:sp><p:nvSpPr><p:cNvPr id="${++id}" name="t${id}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr>${xfrm(b.x, b.y, b.w, b.h)}<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${{ top: 't', middle: 'ctr', bottom: 'b' }[b.anchor]}"><a:normAutofit/></a:bodyPr><a:lstStyle/>${paras}</p:txBody></p:sp>`;
     }
